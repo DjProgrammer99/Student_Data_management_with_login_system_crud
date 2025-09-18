@@ -1,0 +1,22 @@
+<h1 style="color:red;">Login page</h1>
+<html>
+    <body style="background-color:light-yellow;margin:100px 0 0 630px">
+        {% if messages %}
+        {% for message in messages %}
+            <p style="color:red"> {{message}}</p>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" placeholder= "Enter username" required ><br><br>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter passowrd" required><br><br>
+
+            <button type="submit"> Login</button>
+        </form>
+    </body>
+</html>

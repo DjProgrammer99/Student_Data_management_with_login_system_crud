@@ -1,0 +1,90 @@
+{% comment %} {% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<h1 style="color:green; text-align:center; margin-top:20px;">
+  {% if student %} Update Student {% else %} Add Student {% endif %}
+</h1>
+
+{% block body %}
+<div class="container" style="max-width:600px; margin:0 auto;">
+<form method="POST">
+    {% csrf_token %}
+    <table style="width:100%; border-spacing:10px;">
+        <tr>
+            <td><label for="Name">Name</label></td>
+            <td>
+                <input type="text" id="Name" name="Name"
+                       value="{% if student %}{{ student.Name }}{% endif %}"
+                       placeholder="Enter student name" required>
+            </td>
+        </tr>
+        <tr>
+            <td><label for="Gender">Gender</label></td>
+            <td>
+                <input type="text" id="Gender" name="Gender"
+                       value="{% if student %}{{ student.Gender }}{% endif %}"
+                       placeholder="Enter gender" required>
+            </td>
+        </tr>
+        <tr>
+            <td><label for="Contact">Contact</label></td>
+            <td>
+                <input type="text" id="Contact" name="Contact"
+                       value="{% if student %}{{ student.Contact }}{% endif %}"
+                       placeholder="Enter phone number" required>
+            </td>
+        </tr>
+        <tr>
+            <td><label for="Address">Address</label></td>
+            <td>
+                <textarea id="Address" name="Address" placeholder="Enter address" rows="3" required>{% if student %}{{ student.Address }}{% endif %}</textarea>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center;">
+                <button type="submit" style="padding:8px 20px; background:green; color:white; border:none; border-radius:5px;">
+                    {% if student %} Update {% else %} Submit {% endif %}
+                </button>
+            </td>
+        </tr>
+    </table>
+</form>
+</div>
+{% endblock %} {% endcomment %}
+
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<h1 style="color:green; text-align:center; margin-top:20px;">Add Student</h1>
+
+{% block body %}
+<div class="container" style="max-width:600px; margin:0 auto;">
+<form method="POST">
+    {% csrf_token %}
+    <table style="width:100%; border-spacing:10px;">
+        <tr>
+            <td><label for="name">Name</label></td>
+            <td><input type="text" id="Name" name="name"  value="{{ student.Name }}" placeholder="Enter student name" required></td>
+        </tr>
+        <tr>
+            <td><label for="gender">Gender</label></td>
+            <td><input type="text" id="Gender" name="gender"  value="{{ student.Gender }}" placeholder="Enter gender" required></td>
+        </tr>
+        <tr>
+            <td><label for="contact">Contact</label></td>
+            <td><input type="text" id="Contact" name="contact"  value="{{ student.Contact }}" placeholder="Enter phone number" required></td>
+        </tr>
+        <tr>
+            <td><label for="address">Address</label></td>
+            <td><textarea id="Address" name="address"  placeholder="Enter address" rows="3" required>{{ student.Address }}</textarea></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center;">
+                <button type="submit" style="padding:8px 20px; background:green; color:white; border:none; border-radius:5px;"> Submit</button>
+            </td>
+        </tr>
+    </table>
+</form>
+</div>
+{% endblock %}
